@@ -3,7 +3,7 @@ import { filterKeys, type ExerciseQuery, type Facets, type SearchParams } from '
 export function toSearchParams(input: SearchParams): URLSearchParams {
   const result = new URLSearchParams();
   for (const [key, value] of Object.entries(input)) {
-    for (const entry of Array.isArray(value) ? value : value === undefined ? [] : [value]) result.append(key, entry);
+    for (const entry of typeof value === 'string' ? [value] : value ?? []) result.append(key, entry);
   }
   return result;
 }

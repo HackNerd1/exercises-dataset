@@ -15,7 +15,7 @@ const reference = messages('en');
 // Capture argument names, including ICU number/date/plural/select arguments.
 const argumentsOf = (message: string) => [...new Set([...message.matchAll(/\{\s*([A-Za-z_][\w]*)\s*(?:,|\})/g)].map(match => match[1]))].sort();
 for (const locale of locales) {
-  test(`${locale} messages have identical keys and ICU arguments`, () => {
+  void test(`${locale} messages have identical keys and ICU arguments`, () => {
     const translated = messages(locale);
     assert.deepEqual(Object.keys(translated).sort(), Object.keys(reference).sort());
     for (const [key, message] of Object.entries(translated)) {

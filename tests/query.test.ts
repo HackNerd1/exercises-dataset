@@ -11,7 +11,7 @@ const exercises: Exercise[] = JSON.parse(readFileSync(new URL('../data/exercises
 const facets = Object.fromEntries(filterKeys.map(key => [key, [...new Set(exercises.map(ex => ex[key]))]])) as Facets;
 const query = (search = '') => parseQuery(new URLSearchParams(search), facets);
 
-test('real dataset combines values within a facet with OR and different facets with AND', () => {
+void test('real dataset combines values within a facet with OR and different facets with AND', () => {
   const selected = query('category=chest&category=back&equipment=barbell&equipment=dumbbell&target=lats&target=pectorals');
   const actual = filterExercises(exercises, selected);
   const expected = exercises.filter(ex => ['chest', 'back'].includes(ex.category)
@@ -22,7 +22,7 @@ test('real dataset combines values within a facet with OR and different facets w
   for (const equipment of selected.equipment) assert.ok(actual.some(ex => ex.equipment === equipment));
 });
 
-test('query rejects unknown facets, duplicates and invalid pagination or sort', () => {
+void test('query rejects unknown facets, duplicates and invalid pagination or sort', () => {
   const parsed = query('category=back&category=back&category=unknown&equipment=__proto__&target=abs&sort=random&page=-1&pageSize=25');
   assert.deepEqual(parsed.category, ['back']);
   assert.deepEqual(parsed.equipment, []);
@@ -38,7 +38,7 @@ test('query rejects unknown facets, duplicates and invalid pagination or sort', 
   assert.equal(query(`q=${'a'.repeat(120)}`).q.length, 100);
 });
 
-test('query serialization is canonical and round trips Unicode, spaces and repeated values', () => {
+void test('query serialization is canonical and round trips Unicode, spaces and repeated values', () => {
   const input = toSearchParams({q: '  哑铃 & chest  ', category: ['chest', 'back', 'back'], equipment: 'body weight', page: '2', pageSize: '48', sort: 'name-desc', ignored: undefined});
   const parsed = parseQuery(input, facets);
   const serialized = serializeQuery(parsed);
@@ -50,7 +50,7 @@ test('query serialization is canonical and round trips Unicode, spaces and repea
   assert.equal(queryHref('/zh/exercises', parsed), `/zh/exercises?${serialized}`);
 });
 
-test('Chinese taxonomy labels are searchable and string IDs retain leading zeroes', () => {
+void test('Chinese taxonomy labels are searchable and string IDs retain leading zeroes', () => {
   const result = filterExercises(exercises, query('q=哑铃'), getTaxonomy('zh'));
   assert.ok(result.length > 0);
   for (const exercise of exercises.filter(ex => ex.equipment === 'dumbbell')) assert.ok(result.some(ex => ex.id === exercise.id));
@@ -59,7 +59,7 @@ test('Chinese taxonomy labels are searchable and string IDs retain leading zeroe
   assert.equal(filterExercises(exercises, query('q=nonexistent-exercise-123456')).length, 0);
 });
 
-test('sort changes direction without mutating the source dataset', () => {
+void test('sort changes direction without mutating the source dataset', () => {
   const before = exercises.map(ex => ex.id);
   const ascending = filterExercises(exercises, query());
   const descending = filterExercises(exercises, query('sort=name-desc'));
@@ -68,7 +68,7 @@ test('sort changes direction without mutating the source dataset', () => {
   assert.deepEqual(exercises.map(ex => ex.id), before);
 });
 
-test('instructions prefer locale steps, then locale prose, then English and handle empty translations', () => {
+void test('instructions prefer locale steps, then locale prose, then English and handle empty translations', () => {
   const fixture = {...exercises[0], instruction_steps: {zh: [' ', '中文步骤'], en: ['English step']}, instructions: {zh: '中文段落', en: 'English prose'}};
   assert.deepEqual(localizeInstructions(fixture, 'zh'), {steps: ['中文步骤'], locale: 'zh'});
   fixture.instruction_steps.zh = [' '];

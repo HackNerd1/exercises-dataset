@@ -10,6 +10,7 @@ async function openSearch(page: Page) {
     await page.locator('header').getByRole('button',{name:/^(Search|搜索)$/}).click();
   }
 }
+
 async function closeSearch(page: Page) {
   if (await page.getByRole('dialog').isVisible()) await page.getByRole('button',{name:/^(Close|关闭)$/}).click();
   else if (await page.locator('header summary').count() && await page.locator('header details').getAttribute('open') !== null) await page.locator('header summary').click();

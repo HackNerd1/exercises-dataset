@@ -62,12 +62,14 @@ export function Filters({
       router[method](queryHref(path, next), { scroll: false });
     });
   }
+
   function search() {
     if (!form.current) return;
     const params = new URLSearchParams();
     for (const [key, value] of new FormData(form.current)) if (typeof value === "string") params.append(key, value);
     navigate({ ...parseQuery(params, facets), page: 1 }, "replace");
   }
+
   function selectTag(event: MouseEvent<HTMLAnchorElement>, next: ExerciseQuery) {
     // Preserve native links for no-JS navigation and opening a filter in a new tab.
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

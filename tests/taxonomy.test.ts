@@ -8,11 +8,12 @@ const exercises = JSON.parse(readFileSync(new URL('../data/exercises.json', impo
 const fields = ['category', 'body_part', 'equipment', 'target', 'secondary_muscles', 'muscle_group'];
 const sourceValues = [...new Set(exercises.flatMap(exercise => fields.flatMap(field => {
   const value = exercise[field];
-  return Array.isArray(value) ? value as string[] : typeof value === 'string' ? [value] : [];
+  if (Array.isArray(value)) return value as string[];
+  return typeof value === 'string' ? [value] : [];
 })))].sort();
 
 for (const locale of locales) {
-  test(`${locale} taxonomy covers every dataset category, equipment and muscle value`, () => {
+  void test(`${locale} taxonomy covers every dataset category, equipment and muscle value`, () => {
     const labels = getTaxonomy(locale);
     assert.deepEqual(Object.keys(labels).sort(), sourceValues);
     for (const value of sourceValues) {
@@ -22,7 +23,7 @@ for (const locale of locales) {
   });
 }
 
-test('aliases share translated anatomy labels without changing English source values', () => {
+void test('aliases share translated anatomy labels without changing English source values', () => {
   const zh = getTaxonomy('zh');
   assert.equal(zh.abs, '腹肌');
   assert.equal(zh.abdominals, zh.abs);
@@ -30,7 +31,7 @@ test('aliases share translated anatomy labels without changing English source va
   assert.equal(getTaxonomy('en').quadriceps, 'quadriceps');
 });
 
-test('returned labels cannot mutate later requests or other locales', () => {
+void test('returned labels cannot mutate later requests or other locales', () => {
   const labels = getTaxonomy('zh');
   labels.abs = 'changed';
   delete labels.barbell;

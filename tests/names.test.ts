@@ -8,7 +8,7 @@ import type {Exercise, ExerciseQuery} from '../src/lib/exercises/types';
 
 const exercises: Exercise[] = JSON.parse(readFileSync(new URL('../data/exercises.json', import.meta.url), 'utf8'));
 
-test('every exercise has ten nonempty names and preserves its original English name', () => {
+void test('every exercise has ten nonempty names and preserves its original English name', () => {
   for (const exercise of exercises) {
     assert.equal(exercise.names?.en, exercise.name, exercise.id);
     for (const locale of locales) {
@@ -18,7 +18,7 @@ test('every exercise has ten nonempty names and preserves its original English n
   }
 });
 
-test('missing, empty and whitespace translations fall back to English', () => {
+void test('missing, empty and whitespace translations fall back to English', () => {
   const exercise = exercises[0];
   for (const names of [undefined, {}, {zh:''}, {zh:'   '}, {en:' ', zh:' '}]) {
     assert.deepEqual(localizeName({...exercise, names}, 'zh'), {name:exercise.name, locale:'en'});
@@ -26,7 +26,7 @@ test('missing, empty and whitespace translations fall back to English', () => {
   assert.deepEqual(localizeName({...exercise, names:{en:'English fallback'}}, 'fr'), {name:'English fallback',locale:'en'});
 });
 
-test('translated names and original English names find the same exercise', () => {
+void test('translated names and original English names find the same exercise', () => {
   const exercise = exercises[0];
   const query: ExerciseQuery = {q:'',category:[],equipment:[],target:[],page:1,pageSize:24,sort:'name-asc'};
   for (const locale of locales) {

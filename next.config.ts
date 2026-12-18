@@ -7,7 +7,7 @@ const config: NextConfig = {
     '/*': ['./data/exercises.json'],
     '/sitemap.xml': ['./data/exercises.json'],
   },
-  async headers() {
+  headers() {
     // Media and dataset downloads are content-stable between releases; the long
     // TTL lets Vercel and the CDN in front cache them instead of bypassing.
     const cacheControl = [
