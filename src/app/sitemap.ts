@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const exercises = await getExercises();
   return [
+    ...locales.map(locale => ({ url: `${root}/${locale}`, alternates: languages('') })),
     ...locales.map(locale => ({ url: `${root}/${locale}/exercises`, alternates: languages('/exercises') })),
     ...exercises.flatMap(exercise =>
       locales.map(locale => ({

@@ -47,6 +47,11 @@
     "step": "Adım {number}",
     "attribution": "Medya © Gym visual",
     "viewAll": "Tüm egzersizler",
-    "builtWith": "Daha iyi hareket için"
+    "builtWith": "Daha iyi hareket için",
+    "browseByPart": "Vücut bölgesine göre göz at",
+    "browseByEquipment": "Ekipmana göre çalış",
+    "featured": "Öne çıkan hareketler",
+    "exploreLibrary": "Kütüphaneyi keşfet",
+    "ctaTitle": "Her tekrar doğru hareketle başlar."
   }
 }

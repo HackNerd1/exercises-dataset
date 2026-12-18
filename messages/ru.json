@@ -47,6 +47,11 @@
     "step": "Шаг {number}",
     "attribution": "Медиа © Gym visual",
     "viewAll": "Все упражнения",
-    "builtWith": "Для лучших движений"
+    "builtWith": "Для лучших движений",
+    "browseByPart": "По части тела",
+    "browseByEquipment": "Тренируйтесь по инвентарю",
+    "featured": "Избранные движения",
+    "exploreLibrary": "Открыть библиотеку",
+    "ctaTitle": "Каждое повторение начинается с правильного движения."
   }
 }

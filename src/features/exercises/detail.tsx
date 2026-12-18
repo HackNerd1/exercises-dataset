@@ -15,16 +15,18 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
   return (
     <div className="mx-auto max-w-6xl">
       <div className="
-        grid gap-8
+        grid gap-8 pt-1
         lg:grid-cols-2
       ">
         <div>
-          <Card className="flex flex-col gap-4 p-3">
+          <Card className="flex flex-col gap-3 rounded-card p-2">
             <ExerciseMedia image={`/${ex.image}`} gif={`/${ex.gif_url}`} name={localized.name} large />
-            <p className="pb-2 text-center text-xs text-muted-foreground">{ex.attribution}</p>
+            <p className="
+              pb-2 text-center font-mono text-[10px] text-muted-foreground
+            ">{ex.attribution}</p>
           </Card>
         </div>
-        <div>
+        <div className="lg:py-1">
           <div className="mb-4 flex items-center gap-3">
             <Badge variant="accent">{labels[ex.category] ?? ex.category}</Badge>
             <span className="font-mono text-xs text-muted-foreground">#{ex.id}</span>
@@ -38,15 +40,22 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
           >
             {localized.name}
           </h1>
+          <span aria-hidden="true" className="
+            mt-5 block h-1 w-12 rounded-full bg-chart-1
+          " />
           <dl className="
-            my-7 grid grid-cols-2 gap-5 border-y border-border py-6
+            my-6 grid grid-cols-2 gap-5 rounded-card border border-border
+            bg-raised/50 p-5
           ">
             {[
               ["equipment", ex.equipment],
               ["target", ex.target],
             ].map(([key, value]) => (
               <div key={key}>
-                <dt className="mb-2 text-xs text-muted-foreground">{t(key)}</dt>
+                <dt className="
+                  mb-1.5 font-mono text-[10px] tracking-[0.14em]
+                  text-muted-foreground uppercase
+                ">{t(key)}</dt>
                 <dd className="font-medium">{labels[value] ?? value}</dd>
               </div>
             ))}
@@ -58,8 +67,8 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
                 <span
                   aria-label={t("step", { number: i + 1 })}
                   className="
-                    flex size-7 shrink-0 items-center justify-center
-                    rounded-full bg-accent-soft text-xs font-semibold
+                    flex size-7 shrink-0 items-center justify-center rounded-lg
+                    bg-accent-soft font-mono text-xs font-semibold
                     text-accent-ink
                   "
                 >

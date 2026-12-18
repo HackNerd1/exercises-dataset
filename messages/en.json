@@ -47,6 +47,11 @@
     "step": "Step {number}",
     "attribution": "Media © Gym visual",
     "viewAll": "View all exercises",
-    "builtWith": "Built for better movement"
+    "builtWith": "Built for better movement",
+    "browseByPart": "Browse by body part",
+    "browseByEquipment": "Train by equipment",
+    "featured": "Featured movements",
+    "exploreLibrary": "Explore the library",
+    "ctaTitle": "Every rep starts with the right movement."
   }
 }

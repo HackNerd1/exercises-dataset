@@ -4,7 +4,8 @@ import { useEffect, useOptimistic, useRef, useTransition } from "react";
 import type { MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Check, Search, SlidersHorizontal } from "lucide-react";
+import { Check, Search, SlidersHorizontal, X } from "lucide-react";
+import { cn } from "@hacknerd/ui/cn";
 import { Input } from "@hacknerd/ui/input";
 import { buttonVariants } from "@hacknerd/ui/button";
 import { Card } from "@hacknerd/ui/card";
@@ -77,32 +78,68 @@ export function Filters({
     const draft = form.current ? String(new FormData(form.current).get("q") ?? "") : next.q;
     navigate({ ...next, q: draft.trim().slice(0, 100), page: 1 }, "push");
   }
-  const tagClass = "h-8 shrink-0 rounded-full border px-3 text-xs font-normal";
+  const activeCount = filterKeys.reduce((count, key) => count + selected[key].length, 0) + (selected.q ? 1 : 0);
+  const chipClass = (active: boolean) => cn(
+    "h-7 shrink-0 rounded-full border px-3 text-xs font-normal",
+    active
+      ? `
+        border-accent-ink/25 bg-accent-soft text-accent-ink
+        hover:bg-accent-track hover:text-accent-ink
+      `
+      : `
+        border-transparent text-muted-foreground
+        hover:bg-raised hover:text-foreground
+      `,
+  );
+  const groupLabel = `
+    shrink-0 pt-1 font-mono text-[10px] font-medium tracking-[0.16em]
+    text-muted-foreground uppercase
+    sm:w-28
+  `;
+
   return (
     <Card
       aria-label={t("filters")}
       aria-busy={pending}
-      className={embedded ? `
-        flex flex-col gap-5 border-0 bg-transparent p-0 shadow-none
-      ` : `
-        mb-8 flex flex-col gap-5 p-5 shadow-none
-        sm:p-6
-      `}
+      className={cn(
+        `
+          flex flex-col gap-4 rounded-card border border-border bg-surface p-4
+          shadow-none
+          sm:p-5
+        `,
+        !embedded && "mb-8",
+      )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <SlidersHorizontal className="size-4 text-accent-ink" />
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <span className="
+            flex size-7 items-center justify-center rounded-control
+            bg-accent-soft text-accent-ink
+          ">
+            <SlidersHorizontal aria-hidden="true" className="size-3.5" />
+          </span>
           {t("filters")}
+          {activeCount > 0 ? (
+            <span className="
+              rounded-full bg-chart-1 px-1.5 py-0.5 font-mono text-[10px]
+              leading-none font-medium text-[#140c07]
+            ">{activeCount}</span>
+          ) : null}
         </h2>
         <Link
           href={path}
-          className="text-xs text-muted-foreground underline underline-offset-4"
+          className="
+            inline-flex items-center gap-1 text-xs text-muted-foreground
+            transition-colors
+            hover:text-foreground
+          "
           onClick={() => {
             clearTimeout(timer.current);
             timer.current = undefined;
             awaitingQuery.current = null;
           }}
         >
+          <X aria-hidden="true" className="size-3.5" />
           {t("clear")}
         </Link>
       </div>
@@ -120,7 +157,7 @@ export function Filters({
         </label>
         <div className="relative isolate">
           <Search className="
-            pointer-events-none absolute top-3 left-3 z-10 size-4
+            pointer-events-none absolute top-3 left-3.5 z-10 size-4
             text-muted-foreground
           " />
           <Input
@@ -129,7 +166,7 @@ export function Filters({
             defaultValue={query.q}
             maxLength={100}
             placeholder={t("searchPlaceholder")}
-            className="pl-9"
+            className="h-10 rounded-full bg-background pl-10 text-sm"
             onChange={() => {
               clearTimeout(timer.current);
               timer.current = setTimeout(search, 300);
@@ -142,18 +179,15 @@ export function Filters({
         <input type="hidden" name="sort" value={selected.sort} />
         <input type="hidden" name="pageSize" value={selected.pageSize} />
       </form>
-      <div className="space-y-4">
+      <div className="space-y-3 border-t border-border pt-4">
         {filterKeys.map((key) => (
           <div key={key} role="group" aria-label={t(key)} className="
-            flex min-w-0 flex-col gap-2
+            flex min-w-0 flex-col gap-1.5
             sm:flex-row sm:gap-4
           ">
-            <span className="
-              shrink-0 text-xs font-semibold text-muted-foreground
-              sm:w-24 sm:pt-2
-            ">{t(key)}</span>
+            <span className={groupLabel}>{t(key)}</span>
             <div className="
-              flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1
+              flex min-w-0 flex-1 scrollbar-slim gap-1.5 overflow-x-auto pb-1
               sm:flex-wrap sm:overflow-visible sm:pb-0
             ">
               {facets[key].map((value) => {
@@ -170,9 +204,9 @@ export function Filters({
                     href={queryHref(path, next)}
                     aria-current={active ? "true" : undefined}
                     className={buttonVariants({
-                      variant: active ? "secondary" : "ghost",
+                      variant: "ghost",
                       size: "sm",
-                      className: `${tagClass} ${active ? "border-primary/30" : "border-border text-muted-foreground"}`,
+                      className: chipClass(active),
                     })}
                     onClick={(event) => selectTag(event, next)}
                   >
@@ -188,33 +222,32 @@ export function Filters({
           role="group"
           aria-label={t("sort")}
           className="
-            flex flex-wrap items-center gap-2 border-t border-border pt-4
-            sm:gap-4
+            flex min-w-0 flex-col gap-1.5 border-t border-border pt-3
+            sm:flex-row sm:items-center sm:gap-4
           "
         >
-          <span className="
-            w-full shrink-0 text-xs font-semibold text-muted-foreground
-            sm:w-24
-          ">{t("sort")}</span>
-          {(["name-asc", "name-desc"] as const).map((sort) => {
-            const next = { ...selected, sort, page: 1 };
-            return (
-              <Link
-                key={sort}
-                prefetch={false}
-                href={queryHref(path, next)}
-                aria-current={selected.sort === sort ? "true" : undefined}
-                className={buttonVariants({
-                  variant: selected.sort === sort ? "secondary" : "ghost",
-                  size: "sm",
-                  className: `${tagClass} ${selected.sort === sort ? "border-primary/30" : "border-border text-muted-foreground"}`,
-                })}
-                onClick={(event) => selectTag(event, next)}
-              >
-                {t(sort === "name-asc" ? "ascending" : "descending")}
-              </Link>
-            );
-          })}
+          <span className={groupLabel}>{t("sort")}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {(["name-asc", "name-desc"] as const).map((sort) => {
+              const next = { ...selected, sort, page: 1 };
+              return (
+                <Link
+                  key={sort}
+                  prefetch={false}
+                  href={queryHref(path, next)}
+                  aria-current={selected.sort === sort ? "true" : undefined}
+                  className={buttonVariants({
+                    variant: "ghost",
+                    size: "sm",
+                    className: chipClass(selected.sort === sort),
+                  })}
+                  onClick={(event) => selectTag(event, next)}
+                >
+                  {t(sort === "name-asc" ? "ascending" : "descending")}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </Card>

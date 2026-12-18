@@ -47,6 +47,11 @@
     "step": "चरण {number}",
     "attribution": "मीडिया © Gym visual",
     "viewAll": "सभी व्यायाम देखें",
-    "builtWith": "बेहतर व्यायाम के लिए"
+    "builtWith": "बेहतर व्यायाम के लिए",
+    "browseByPart": "शरीर के अंग के अनुसार देखें",
+    "browseByEquipment": "उपकरण के अनुसार प्रशिक्षण",
+    "featured": "चुनिंदा मूवमेंट",
+    "exploreLibrary": "लाइब्रेरी देखें",
+    "ctaTitle": "हर दोहराव सही मूवमेंट से शुरू होता है।"
   }
 }

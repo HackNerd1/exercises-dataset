@@ -52,8 +52,8 @@ export function IconSelect({
         disabled={disabled}
         variant="secondary"
         className="
-          size-9 rounded-full p-0
-          sm:size-10
+          size-9 rounded-full border-border p-0
+          hover:border-muted-foreground/40
         "
         role="combobox"
         aria-haspopup="listbox"
@@ -68,9 +68,9 @@ export function IconSelect({
           id={listId}
           role="listbox"
           className="
-            absolute right-0 z-40 mt-2 flex min-w-44 flex-col gap-0.5
-            rounded-card border border-border bg-surface p-1
-            shadow-(--shadow-card)
+            absolute right-0 z-40 mt-2 flex min-w-48 flex-col gap-0.5
+            rounded-card border border-border bg-surface p-1.5
+            shadow-(--shadow-3)
           "
         >
           {options.map((option) => {
@@ -87,14 +87,14 @@ export function IconSelect({
                   triggerRef.current?.focus();
                 }}
                 className={`
-                  flex h-8 w-full cursor-pointer items-center gap-2
-                  rounded-control px-2 text-left text-sm transition-colors
+                  flex h-9 w-full cursor-pointer items-center gap-2.5
+                  rounded-control px-2.5 text-left text-sm transition-colors
                   ${
-                  selected ? "bg-raised text-foreground" : `
-                    text-muted-foreground
-                    hover:bg-raised hover:text-foreground
-                  `
-                }
+      selected ? `bg-accent-soft font-medium text-accent-ink` : `
+        text-muted-foreground
+        hover:bg-raised hover:text-foreground
+      `
+      }
                 `}
               >
                 {option.icon}

@@ -35,6 +35,7 @@ The production build uses Next.js Webpack for reproducible builds in restricted 
 
 ## Routes and data
 
+- `/[locale]`: localized Home page — hero search, body part and equipment entry points, featured exercises. `/:locale` stays in the URL; `/` redirects to `/en`.
 - `/[locale]/exercises`: SSR list. Query keys: `q`, repeated `category`, `equipment`, `target`, `page`, `pageSize` (24/48/96), `sort` (name-asc/name-desc).
 - Exercise details open in a drawer from the list, preserving its URL and filters. IDs keep their leading zeros.
 
@@ -44,8 +45,8 @@ Edit `data/exercises.json` and add matching files under `images/` and `videos/`,
 
 ## UI and localization
 
-- `src/app/css/globals.css`: shared Tailwindadmin token source (`:root`, `.dark`, Tailwind 4 theme mappings).
-- `src/components/ui`: reused shadcn/Radix components; source license and import hashes in `docs/vendor/tailwindadmin`.
+- `src/app/css/globals.css`: Tailwind 4 entry importing `@hacknerd/theme-exercises/theme.css`; local `@font-face` rules read `public/fonts` (Geist, Barlow Condensed, IBM Plex Mono with their OFL licences).
+- `@hacknerd/ui` components come from the sibling `design-kit` repository (tokens live in `packages/themes/exercises`); Home page photographs and their licences are recorded in `docs/media-credits.md`.
 - `src/components/theme-provider.tsx`: next-themes, light/dark/system preference.
 - `messages/{locale}.json`: global UI messages; `src/i18n/taxonomy.ts`: stable source values mapped to localized labels.
 - `src/i18n/config.ts`: supported locales. To add one, add its messages and taxonomy, update config and test the instruction fallback. Keep URL/data keys stable.

@@ -43,18 +43,22 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
   if (raw.toString() !== serializeQuery(query)) redirect(queryHref(path, query));
   return (
     <>
-      <div className="space-y-8">
+      <div className="space-y-5">
         <Filters query={query} facets={facets} labels={labels} destination={path} embedded />
         <section aria-label={t("library")} className="min-w-0 flex-1">
           <div className="
-            mb-5 flex flex-wrap items-center justify-between gap-3
+            mb-4 flex flex-wrap items-center justify-between gap-3
           ">
-            <div>
-              <p className="text-xs text-muted-foreground" role="status">
-                {t("results", { count: total })}
-              </p>
-            </div>
-            <span className="text-xs text-muted-foreground">{t("page", { current: query.page, total: pages })}</span>
+            <p role="status" className="
+              font-mono text-[11px] tracking-[0.14em] text-muted-foreground
+              uppercase
+            ">
+              {t("results", { count: total })}
+            </p>
+            <span className="
+              rounded-full border border-border bg-surface px-2.5 py-1 font-mono
+              text-[10px] text-muted-foreground
+            ">{t("page", { current: query.page, total: pages })}</span>
           </div>
           {items.length ? (
             <ExerciseGrid
@@ -64,6 +68,7 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
                 return (
                   <ExerciseCard
                     key={ex.id}
+                    code={ex.id}
                     name={localized.name}
                     nameLang={localized.locale}
                     equipment={labels[ex.equipment] ?? ex.equipment}
@@ -80,9 +85,15 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
             />
           ) : (
             <Card className="
-              flex flex-col items-center gap-4 p-6 py-16 text-center
+              flex flex-col items-center gap-4 rounded-card border-dashed
+              bg-surface/60 p-6 py-16 text-center
             ">
-              <SearchX className="size-10 text-muted-foreground" />
+              <span className="
+                flex size-14 items-center justify-center rounded-full
+                bg-accent-soft text-accent-ink
+              ">
+                <SearchX aria-hidden="true" className="size-6" />
+              </span>
               <h3 className="text-xl font-semibold">{t("empty")}</h3>
               <p className="text-muted-foreground">{t("emptyHint")}</p>
               <Link href={path} className={buttonVariants()}>
@@ -98,33 +109,35 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
               <Link
                 href={queryHref(path, { ...query, page: query.page - 1 })}
                 rel="prev"
-                className={buttonVariants({ variant: "secondary", className: "[&_svg]:size-4" })}
+                className={buttonVariants({ variant: "secondary", size: "lg", className: "rounded-full px-5 [&_svg]:size-4" })}
               >
                 <ArrowLeft />
                 {t("previous")}
               </Link>
             ) : (
-              <Button variant="secondary" disabled aria-disabled="true" className="
+              <Button variant="secondary" size="lg" disabled aria-disabled="true" className="
+                rounded-full px-5
                 [&_svg]:size-4
               ">
                 <ArrowLeft />
                 {t("previous")}
               </Button>
             )}
-            <span className="text-xs text-muted-foreground">
-              {query.page} / {pages}
+            <span className="font-mono text-[11px] text-muted-foreground">
+              {String(query.page).padStart(2, "0")} / {String(pages).padStart(2, "0")}
             </span>
             {query.page < pages ? (
               <Link
                 href={queryHref(path, { ...query, page: query.page + 1 })}
                 rel="next"
-                className={buttonVariants({ variant: "secondary", className: "[&_svg]:size-4" })}
+                className={buttonVariants({ variant: "secondary", size: "lg", className: "rounded-full px-5 [&_svg]:size-4" })}
               >
                 {t("next")}
                 <ArrowRight />
               </Link>
             ) : (
-              <Button variant="secondary" disabled aria-disabled="true" className="
+              <Button variant="secondary" size="lg" disabled aria-disabled="true" className="
+                rounded-full px-5
                 [&_svg]:size-4
               ">
                 {t("next")}

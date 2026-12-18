@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import { DetailDialog } from "@/features/exercises/detail-dialog";
 
 export function ExerciseCard({
+  code,
   name,
   nameLang,
   equipment,
@@ -16,6 +17,7 @@ export function ExerciseCard({
   href,
   children,
 }: {
+  code?: string;
   name: string;
   nameLang: Locale;
   equipment: string;
@@ -70,21 +72,32 @@ export function ExerciseCard({
       data-testid="exercise-card"
       className={cn(
         `
-          relative min-w-0 overflow-hidden rounded-card border border-border
-          bg-surface transition-[box-shadow,transform] duration-300 ease-out
+          relative min-w-0 overflow-hidden rounded-card border bg-surface
+          transition-[box-shadow,transform,border-color] duration-300 ease-out
         `,
-        open ? "translate-y-1.5 shadow-(--shadow-card-hover)" : `
-          shadow-(--shadow-card)
-        `,
+        open
+          ? `-translate-y-1.5 border-chart-1/50 shadow-(--shadow-card-hover)`
+          : `border-border shadow-(--shadow-card)`,
       )}
     >
       <span className="
         relative block aspect-square overflow-hidden border-b border-border
-        bg-surface
+        bg-white
       ">
+        <span className="
+          absolute top-2.5 left-2.5 z-20 rounded-md border border-black/10
+          bg-white/85 px-1.5 py-0.5 font-mono text-[10px] font-medium
+          text-neutral-600 backdrop-blur-sm
+        ">#{code}</span>
         {open && gifReady ? null : (
           <img
-            className="absolute inset-0 size-full object-cover"
+            className={cn(
+              `
+                absolute inset-0 size-full object-cover transition-transform
+                duration-500
+              `,
+              open ? "scale-105" : "scale-100",
+            )}
             src={image}
             alt=""
             width={180}
@@ -96,8 +109,8 @@ export function ExerciseCard({
           <img
             className={cn(
               `
-                absolute inset-0 size-full object-cover transition-opacity
-                duration-200
+                absolute inset-0 size-full scale-105 object-cover
+                transition-opacity duration-200
               `,
               gifReady ? "opacity-100" : "opacity-0",
             )}
@@ -113,8 +126,8 @@ export function ExerciseCard({
             block overflow-hidden transition-[max-height,padding,opacity]
             duration-300 ease-out
           `,
-          expanded ? "max-h-0 px-3 py-0 opacity-0" : `
-            max-h-28 px-3 pt-2.5 pb-3 opacity-100
+          expanded ? "max-h-0 px-3.5 py-0 opacity-0" : `
+            max-h-28 px-3.5 pt-3 pb-3.5 opacity-100
           `,
         )}
       >
@@ -123,22 +136,28 @@ export function ExerciseCard({
         ">
           {name}
         </h3>
-        <span className="mt-1 block truncate text-xs text-muted-foreground">{equipment}</span>
+        <span className="
+          mt-1.5 flex items-center gap-1.5 font-mono text-[10px] tracking-wide
+          text-muted-foreground uppercase
+        ">
+          <span aria-hidden="true" className="h-px w-3 bg-chart-1" />
+          <span className="truncate">{equipment}</span>
+        </span>
       </span>
       <div ref={detailsRef} className="h-0 overflow-hidden bg-raised">
-        <div className="px-3 pt-2.5 pb-3">
+        <div className="px-3.5 pt-3 pb-3.5">
           {loaded ? (
             <ol lang={stepsLang} className="
-              grid gap-1 text-xs/snug [counter-reset:step]
+              grid gap-1.5 text-xs/snug [counter-reset:step]
             ">
               {steps.map((step, index) => (
                 <li
                   key={index}
                   className="
-                    grid grid-cols-[14px_minmax(0,1fr)] gap-1.5
+                    grid grid-cols-[16px_minmax(0,1fr)] gap-1.5
                     [counter-increment:step]
                     before:pt-px before:font-mono before:text-[9px]
-                    before:text-accent-ink
+                    before:font-medium before:text-accent-ink
                     before:content-[counter(step,decimal-leading-zero)]
                   "
                 >

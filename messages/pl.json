@@ -47,6 +47,11 @@
     "step": "Krok {number}",
     "attribution": "Media © Gym visual",
     "viewAll": "Wszystkie ćwiczenia",
-    "builtWith": "Dla lepszego ruchu"
+    "builtWith": "Dla lepszego ruchu",
+    "browseByPart": "Przeglądaj według części ciała",
+    "browseByEquipment": "Trenuj według sprzętu",
+    "featured": "Wyróżnione ćwiczenia",
+    "exploreLibrary": "Przeglądaj bibliotekę",
+    "ctaTitle": "Każde powtórzenie zaczyna się od właściwego ruchu."
   }
 }

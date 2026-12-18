@@ -47,6 +47,11 @@
     "step": "Paso {number}",
     "attribution": "Contenido multimedia © Gym visual",
     "viewAll": "Ver todos los ejercicios",
-    "builtWith": "Para moverte mejor"
+    "builtWith": "Para moverte mejor",
+    "browseByPart": "Explorar por parte del cuerpo",
+    "browseByEquipment": "Entrenar por equipamiento",
+    "featured": "Movimientos destacados",
+    "exploreLibrary": "Explorar la biblioteca",
+    "ctaTitle": "Cada repetición empieza con el movimiento correcto."
   }
 }

@@ -47,6 +47,11 @@
     "step": "단계 {number}",
     "attribution": "미디어 © Gym visual",
     "viewAll": "모든 운동 보기",
-    "builtWith": "더 나은 움직임을 위해"
+    "builtWith": "더 나은 움직임을 위해",
+    "browseByPart": "신체 부위별로 찾기",
+    "browseByEquipment": "기구별로 운동하기",
+    "featured": "추천 동작",
+    "exploreLibrary": "라이브러리 둘러보기",
+    "ctaTitle": "모든 반복은 올바른 동작에서 시작됩니다."
   }
 }

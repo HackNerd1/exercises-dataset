@@ -47,6 +47,11 @@
     "step": "Étape {number}",
     "attribution": "Médias © Gym visual",
     "viewAll": "Tous les exercices",
-    "builtWith": "Pour mieux bouger"
+    "builtWith": "Pour mieux bouger",
+    "browseByPart": "Parcourir par partie du corps",
+    "browseByEquipment": "S'entraîner par équipement",
+    "featured": "Mouvements à la une",
+    "exploreLibrary": "Explorer la bibliothèque",
+    "ctaTitle": "Chaque répétition commence par le bon mouvement."
   }
 }

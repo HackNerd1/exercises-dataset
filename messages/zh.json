@@ -47,6 +47,11 @@
     "step": "步骤 {number}",
     "attribution": "媒体 © Gym visual",
     "viewAll": "浏览全部动作",
-    "builtWith": "为更好的训练而构建"
+    "builtWith": "为更好的训练而构建",
+    "browseByPart": "按身体部位浏览",
+    "browseByEquipment": "按器械选择",
+    "featured": "精选动作",
+    "exploreLibrary": "探索动作库",
+    "ctaTitle": "每一次重复，都从正确的动作开始。"
   }
 }

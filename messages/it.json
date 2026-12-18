@@ -47,6 +47,11 @@
     "step": "Passo {number}",
     "attribution": "Media © Gym visual",
     "viewAll": "Tutti gli esercizi",
-    "builtWith": "Per muoversi meglio"
+    "builtWith": "Per muoversi meglio",
+    "browseByPart": "Sfoglia per parte del corpo",
+    "browseByEquipment": "Allenati per attrezzo",
+    "featured": "Movimenti in evidenza",
+    "exploreLibrary": "Esplora la libreria",
+    "ctaTitle": "Ogni ripetizione inizia dal movimento giusto."
   }
 }
