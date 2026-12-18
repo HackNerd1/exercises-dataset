@@ -14,7 +14,10 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
   const instructions = localizeInstructions(ex, locale);
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="
+        grid gap-8
+        lg:grid-cols-2
+      ">
         <div>
           <Card className="flex flex-col gap-4 p-3">
             <ExerciseMedia image={`/${ex.image}`} gif={`/${ex.gif_url}`} name={localized.name} large />
@@ -28,11 +31,16 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
           </div>
           <h1
             lang={localized.locale}
-            className="text-3xl leading-tight font-semibold tracking-tight capitalize sm:text-4xl"
+            className="
+              text-3xl/tight font-semibold tracking-tight capitalize
+              sm:text-4xl
+            "
           >
             {localized.name}
           </h1>
-          <dl className="my-7 grid grid-cols-2 gap-5 border-y border-border py-6">
+          <dl className="
+            my-7 grid grid-cols-2 gap-5 border-y border-border py-6
+          ">
             {[
               ["equipment", ex.equipment],
               ["target", ex.target],
@@ -49,11 +57,15 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
               <li key={i} className="flex gap-4">
                 <span
                   aria-label={t("step", { number: i + 1 })}
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-ink"
+                  className="
+                    flex size-7 shrink-0 items-center justify-center
+                    rounded-full bg-accent-soft text-xs font-semibold
+                    text-accent-ink
+                  "
                 >
                   {i + 1}
                 </span>
-                <p className="pt-0.5 text-sm leading-7 text-muted-foreground">{step}</p>
+                <p className="pt-0.5 text-sm/7 text-muted-foreground">{step}</p>
               </li>
             ))}
           </ol>

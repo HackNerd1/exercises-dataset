@@ -38,7 +38,10 @@ export function Preferences() {
   );
   const currentTheme = mounted && theme && theme in themeIcons ? (theme as keyof typeof themeIcons) : "system";
   return (
-    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+    <div className="
+      flex shrink-0 items-center gap-1.5
+      sm:gap-2
+    ">
       <IconSelect
         label={t("language")}
         title={`${t("language")}: ${languageNames[locale as Locale]}`}

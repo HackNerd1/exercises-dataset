@@ -80,7 +80,12 @@ export function Filters({
     <Card
       aria-label={t("filters")}
       aria-busy={pending}
-      className={embedded ? "flex flex-col gap-5 border-0 bg-transparent p-0 shadow-none" : "mb-8 flex flex-col gap-5 p-5 shadow-none sm:p-6"}
+      className={embedded ? `
+        flex flex-col gap-5 border-0 bg-transparent p-0 shadow-none
+      ` : `
+        mb-8 flex flex-col gap-5 p-5 shadow-none
+        sm:p-6
+      `}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="flex items-center gap-2 text-base font-semibold">
@@ -112,7 +117,10 @@ export function Filters({
           {t("search")}
         </label>
         <div className="relative isolate">
-          <Search className="pointer-events-none absolute top-3 left-3 z-10 size-4 text-muted-foreground" />
+          <Search className="
+            pointer-events-none absolute top-3 left-3 z-10 size-4
+            text-muted-foreground
+          " />
           <Input
             id="exercise-search"
             name="q"
@@ -134,9 +142,18 @@ export function Filters({
       </form>
       <div className="space-y-4">
         {filterKeys.map((key) => (
-          <div key={key} role="group" aria-label={t(key)} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:gap-4">
-            <span className="shrink-0 text-xs font-semibold text-muted-foreground sm:w-24 sm:pt-2">{t(key)}</span>
-            <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div key={key} role="group" aria-label={t(key)} className="
+            flex min-w-0 flex-col gap-2
+            sm:flex-row sm:gap-4
+          ">
+            <span className="
+              shrink-0 text-xs font-semibold text-muted-foreground
+              sm:w-24 sm:pt-2
+            ">{t(key)}</span>
+            <div className="
+              flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1
+              sm:flex-wrap sm:overflow-visible sm:pb-0
+            ">
               {facets[key].map((value) => {
                 const active = selected[key].includes(value);
                 const next = {
@@ -168,9 +185,15 @@ export function Filters({
         <div
           role="group"
           aria-label={t("sort")}
-          className="flex flex-wrap items-center gap-2 border-t border-border pt-4 sm:gap-4"
+          className="
+            flex flex-wrap items-center gap-2 border-t border-border pt-4
+            sm:gap-4
+          "
         >
-          <span className="w-full shrink-0 text-xs font-semibold text-muted-foreground sm:w-24">{t("sort")}</span>
+          <span className="
+            w-full shrink-0 text-xs font-semibold text-muted-foreground
+            sm:w-24
+          ">{t("sort")}</span>
           {(["name-asc", "name-desc"] as const).map((sort) => {
             const next = { ...selected, sort, page: 1 };
             return (

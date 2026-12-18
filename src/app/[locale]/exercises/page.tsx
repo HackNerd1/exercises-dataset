@@ -46,7 +46,9 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
       <div className="space-y-8">
         <Filters query={query} facets={facets} labels={labels} destination={path} embedded />
         <section aria-label={t("library")} className="min-w-0 flex-1">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="
+            mb-5 flex flex-wrap items-center justify-between gap-3
+          ">
             <div>
               <p className="text-xs text-muted-foreground" role="status">
                 {t("results", { count: total })}
@@ -77,7 +79,9 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
               })}
             />
           ) : (
-            <Card className="flex flex-col items-center gap-4 p-6 py-16 text-center">
+            <Card className="
+              flex flex-col items-center gap-4 p-6 py-16 text-center
+            ">
               <SearchX className="size-10 text-muted-foreground" />
               <h3 className="text-xl font-semibold">{t("empty")}</h3>
               <p className="text-muted-foreground">{t("emptyHint")}</p>
@@ -100,7 +104,9 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
                 {t("previous")}
               </Link>
             ) : (
-              <Button variant="secondary" disabled aria-disabled="true" className="[&_svg]:size-4">
+              <Button variant="secondary" disabled aria-disabled="true" className="
+                [&_svg]:size-4
+              ">
                 <ArrowLeft />
                 {t("previous")}
               </Button>
@@ -118,7 +124,9 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
                 <ArrowRight />
               </Link>
             ) : (
-              <Button variant="secondary" disabled aria-disabled="true" className="[&_svg]:size-4">
+              <Button variant="secondary" disabled aria-disabled="true" className="
+                [&_svg]:size-4
+              ">
                 {t("next")}
                 <ArrowRight />
               </Button>

@@ -11,7 +11,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const messages = await getMessages();
   return (
     <html className="scroll-smooth rounded-none" lang={locale} data-theme="exercises" suppressHydrationWarning>
-      <body className="rounded-none min-h-screen text-sm font-sans antialiased">
+      <body className="min-h-screen rounded-none font-sans text-sm antialiased">
         <NextIntlClientProvider locale={locale} messages={{ UI: messages.UI }}>
           <ThemeProvider
             attribute="data-theme"

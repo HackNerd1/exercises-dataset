@@ -69,11 +69,19 @@ export function ExerciseCard({
     <article
       data-testid="exercise-card"
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-[box-shadow,transform] duration-300 ease-out",
-        open ? "translate-y-1.5 shadow-[var(--shadow-card-hover)]" : "shadow-[var(--shadow-card)]",
+        `
+          relative min-w-0 overflow-hidden rounded-card border border-border
+          bg-surface transition-[box-shadow,transform] duration-300 ease-out
+        `,
+        open ? "translate-y-1.5 shadow-(--shadow-card-hover)" : `
+          shadow-(--shadow-card)
+        `,
       )}
     >
-      <span className="relative block aspect-square overflow-hidden border-b border-border bg-surface">
+      <span className="
+        relative block aspect-square overflow-hidden border-b border-border
+        bg-surface
+      ">
         {open && gifReady ? null : (
           <img
             className="absolute inset-0 size-full object-cover"
@@ -87,7 +95,10 @@ export function ExerciseCard({
         {open ? (
           <img
             className={cn(
-              "absolute inset-0 size-full object-cover transition-opacity duration-200",
+              `
+                absolute inset-0 size-full object-cover transition-opacity
+                duration-200
+              `,
               gifReady ? "opacity-100" : "opacity-0",
             )}
             src={gif}
@@ -98,11 +109,18 @@ export function ExerciseCard({
       </span>
       <span
         className={cn(
-          "block overflow-hidden transition-[max-height,padding,opacity] duration-300 ease-out",
-          expanded ? "max-h-0 px-3 py-0 opacity-0" : "max-h-28 px-3 pt-2.5 pb-3 opacity-100",
+          `
+            block overflow-hidden transition-[max-height,padding,opacity]
+            duration-300 ease-out
+          `,
+          expanded ? "max-h-0 px-3 py-0 opacity-0" : `
+            max-h-28 px-3 pt-2.5 pb-3 opacity-100
+          `,
         )}
       >
-        <h3 lang={nameLang} className="line-clamp-2 text-sm leading-tight font-semibold capitalize">
+        <h3 lang={nameLang} className="
+          line-clamp-2 text-sm/tight font-semibold capitalize
+        ">
           {name}
         </h3>
         <span className="mt-1 block truncate text-xs text-muted-foreground">{equipment}</span>
@@ -110,11 +128,19 @@ export function ExerciseCard({
       <div ref={detailsRef} className="h-0 overflow-hidden bg-raised">
         <div className="px-3 pt-2.5 pb-3">
           {loaded ? (
-            <ol lang={stepsLang} className="grid gap-1 text-xs leading-snug [counter-reset:step]">
+            <ol lang={stepsLang} className="
+              grid gap-1 text-xs/snug [counter-reset:step]
+            ">
               {steps.map((step, index) => (
                 <li
                   key={index}
-                  className="grid grid-cols-[14px_minmax(0,1fr)] gap-1.5 [counter-increment:step] before:pt-px before:font-mono before:text-[9px] before:text-accent-ink before:content-[counter(step,decimal-leading-zero)]"
+                  className="
+                    grid grid-cols-[14px_minmax(0,1fr)] gap-1.5
+                    [counter-increment:step]
+                    before:pt-px before:font-mono before:text-[9px]
+                    before:text-accent-ink
+                    before:content-[counter(step,decimal-leading-zero)]
+                  "
                 >
                   {step}
                 </li>
@@ -126,7 +152,10 @@ export function ExerciseCard({
       <Link
         href={href}
         aria-label={name}
-        className="absolute inset-0 z-10 rounded-card md:hidden"
+        className="
+          absolute inset-0 z-10 rounded-card
+          md:hidden
+        "
         onMouseEnter={reveal}
         onMouseLeave={() => setHovered(false)}
         onFocus={onFocus}
@@ -135,7 +164,10 @@ export function ExerciseCard({
       <button
         type="button"
         aria-label={name}
-        className="absolute inset-0 z-10 hidden cursor-pointer rounded-card md:block"
+        className="
+          absolute inset-0 z-10 hidden cursor-pointer rounded-card
+          md:block
+        "
         onClick={() => setDialogOpen(true)}
         onMouseEnter={reveal}
         onMouseLeave={() => setHovered(false)}

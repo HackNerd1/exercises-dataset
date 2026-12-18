@@ -15,7 +15,9 @@ export function DetailDialog({
 }) {
   const t = useTranslations("UI");
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} side="bottom" closeLabel={t("close")} title={<span className="sr-only">{name}</span>}>
+    <Sheet open={open} onOpenChange={onOpenChange} side="bottom" closeLabel={t("close")} title={<span className="
+      sr-only
+    ">{name}</span>}>
       {open ? children : null}
     </Sheet>
   );
