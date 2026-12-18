@@ -25,11 +25,11 @@ export default async function LocaleLayout({
       <LocaleDocument locale={locale} />
       <a
         href="#main"
-        className="sr-only z-50 rounded-md bg-primary p-3 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-50 rounded-md bg-primary p-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         {t("skip")}
       </a>
-      <header className="fixed top-0 z-[2] w-full bg-white shadow-md dark:bg-dark">
+      <header className="fixed top-0 z-[2] w-full border-b border-border bg-surface">
         <div className="mx-auto flex h-14 max-w-[1480px] items-center justify-between gap-2 px-3 sm:h-18 sm:gap-3 sm:px-6 sm:py-4">
           <Link href={`/${locale}/exercises`} className="flex min-w-0 items-center gap-2 rounded-lg sm:gap-3">
             <Dumbbell aria-hidden="true" className="size-6 shrink-0 text-primary sm:size-7" />

@@ -10,10 +10,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const messages = await getMessages();
   return (
-    <html className="scroll-smooth rounded-none" lang={locale} suppressHydrationWarning>
+    <html className="scroll-smooth rounded-none" lang={locale} data-theme="exercises" suppressHydrationWarning>
       <body className="rounded-none min-h-screen text-sm font-sans antialiased">
         <NextIntlClientProvider locale={locale} messages={{ UI: messages.UI }}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <ThemeProvider
+            attribute="data-theme"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+            value={{ light: "exercises", dark: "exercises-session" }}
+          >
             {children}
           </ThemeProvider>
         </NextIntlClientProvider>

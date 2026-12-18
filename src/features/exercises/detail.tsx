@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/config";
 import { getTaxonomy } from "@/i18n/taxonomy";
 import type { Exercise } from "@/lib/exercises/types";
 import { localizeInstructions, localizeName } from "@/lib/exercises/localize";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@hacknerd/ui/card";
+import { Badge } from "@hacknerd/ui/badge";
 import { ExerciseMedia } from "@/features/exercises/media";
 
 export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exercise; locale: Locale }) {
@@ -16,14 +16,14 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
     <div className="mx-auto max-w-6xl">
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
-          <Card className="gap-4 p-3">
+          <Card className="flex flex-col gap-4 p-3">
             <ExerciseMedia image={`/${ex.image}`} gif={`/${ex.gif_url}`} name={localized.name} large />
             <p className="pb-2 text-center text-xs text-muted-foreground">{ex.attribution}</p>
           </Card>
         </div>
         <div>
           <div className="mb-4 flex items-center gap-3">
-            <Badge variant="lightPrimary">{labels[ex.category] ?? ex.category}</Badge>
+            <Badge variant="accent">{labels[ex.category] ?? ex.category}</Badge>
             <span className="font-mono text-xs text-muted-foreground">#{ex.id}</span>
           </div>
           <h1
@@ -49,7 +49,7 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
               <li key={i} className="flex gap-4">
                 <span
                   aria-label={t("step", { number: i + 1 })}
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lightprimary text-xs font-semibold text-primary"
+                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-ink"
                 >
                   {i + 1}
                 </span>
@@ -61,7 +61,7 @@ export async function ExerciseDetail({ exercise: ex, locale }: { exercise: Exerc
             <h2 className="mb-3 text-sm font-semibold">{t("secondaryMuscles")}</h2>
             <div className="flex flex-wrap gap-2">
               {ex.secondary_muscles.map((value) => (
-                <Badge key={value} variant="gray">
+                <Badge key={value} variant="neutral">
                   {labels[value] ?? value}
                 </Badge>
               ))}

@@ -8,9 +8,9 @@ import { getFacets, listExercises } from "@/lib/exercises/repository.server";
 import { parseQuery, queryHref, serializeQuery, toSearchParams } from "@/lib/exercises/query";
 import type { SearchParams } from "@/lib/exercises/types";
 import { pageMetadata } from "@/lib/seo";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card } from "@hacknerd/ui/card";
+import { Badge } from "@hacknerd/ui/badge";
+import { Button, buttonVariants } from "@hacknerd/ui/button";
 import { ExerciseMedia } from "@/features/exercises/media";
 import { localizeName } from "@/lib/exercises/localize";
 import { DetailDialog } from "@/features/exercises/detail-dialog";
@@ -63,7 +63,7 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
                   <Card
                     key={ex.id}
                     data-testid="exercise-card"
-                    className="group relative isolate gap-0 overflow-hidden"
+                    className="group relative isolate overflow-hidden p-6"
                   >
                     <Link
                       href={`${path}/${ex.id}`}
@@ -76,22 +76,22 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
                     <ExerciseMedia image={`/${ex.image}`} gif={`/${ex.gif_url}`} name={localized.name} />
                     <div className="px-2 pt-4 pb-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-primary">
+                        <span className="text-[10px] font-medium uppercase tracking-wider text-accent-ink">
                           {labels[ex.category] ?? ex.category}
                         </span>
                         <span className="font-mono text-[10px] text-muted-foreground">#{ex.id}</span>
                       </div>
                       <h3
                         lang={localized.locale}
-                        className="text-base leading-6 font-semibold capitalize group-hover:text-primary"
+                        className="text-base leading-6 font-semibold capitalize group-hover:text-accent-ink"
                       >
                         {localized.name}
                       </h3>
                       <div className="mt-3 flex flex-wrap gap-1.5">
-                        <Badge variant="gray" className="text-[10px]">
+                        <Badge variant="neutral" className="text-[10px]">
                           {labels[ex.equipment] ?? ex.equipment}
                         </Badge>
-                        <Badge variant="lightPrimary" className="text-[10px]">
+                        <Badge variant="accent" className="text-[10px]">
                           {labels[ex.target] ?? ex.target}
                         </Badge>
                       </div>
@@ -101,13 +101,13 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
               })}
             </div>
           ) : (
-            <Card className="items-center py-16 text-center">
+            <Card className="flex flex-col items-center gap-4 p-6 py-16 text-center">
               <SearchX className="size-10 text-muted-foreground" />
               <h3 className="text-xl font-semibold">{t("empty")}</h3>
               <p className="text-muted-foreground">{t("emptyHint")}</p>
-              <Button asChild>
-                <Link href={path}>{t("clear")}</Link>
-              </Button>
+              <Link href={path} className={buttonVariants()}>
+                {t("clear")}
+              </Link>
             </Card>
           )}
           <nav
@@ -115,14 +115,16 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
             className="flex items-center justify-between pt-6"
           >
             {query.page > 1 ? (
-              <Button asChild variant="outline">
-                <Link href={queryHref(path, { ...query, page: query.page - 1 })} rel="prev">
-                  <ArrowLeft />
-                  {t("previous")}
-                </Link>
-              </Button>
+              <Link
+                href={queryHref(path, { ...query, page: query.page - 1 })}
+                rel="prev"
+                className={buttonVariants({ variant: "secondary", className: "[&_svg]:size-4" })}
+              >
+                <ArrowLeft />
+                {t("previous")}
+              </Link>
             ) : (
-              <Button variant="outline" disabled aria-disabled="true">
+              <Button variant="secondary" disabled aria-disabled="true" className="[&_svg]:size-4">
                 <ArrowLeft />
                 {t("previous")}
               </Button>
@@ -131,14 +133,16 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
               {query.page} / {pages}
             </span>
             {query.page < pages ? (
-              <Button asChild variant="outline">
-                <Link href={queryHref(path, { ...query, page: query.page + 1 })} rel="next">
-                  {t("next")}
-                  <ArrowRight />
-                </Link>
-              </Button>
+              <Link
+                href={queryHref(path, { ...query, page: query.page + 1 })}
+                rel="next"
+                className={buttonVariants({ variant: "secondary", className: "[&_svg]:size-4" })}
+              >
+                {t("next")}
+                <ArrowRight />
+              </Link>
             ) : (
-              <Button variant="outline" disabled aria-disabled="true">
+              <Button variant="secondary" disabled aria-disabled="true" className="[&_svg]:size-4">
                 {t("next")}
                 <ArrowRight />
               </Button>

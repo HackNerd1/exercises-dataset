@@ -5,9 +5,9 @@ import type { MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Check, Search, SlidersHorizontal } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Input } from "@hacknerd/ui/input";
+import { buttonVariants } from "@hacknerd/ui/button";
+import { Card } from "@hacknerd/ui/card";
 import { filterKeys, type ExerciseQuery, type Facets } from "@/lib/exercises/types";
 import { parseQuery, queryHref, serializeQuery } from "@/lib/exercises/query";
 
@@ -80,11 +80,11 @@ export function Filters({
     <Card
       aria-label={t("filters")}
       aria-busy={pending}
-      className={embedded ? "gap-5 border-0 bg-transparent p-0 shadow-none" : "mb-8 gap-5 p-5 shadow-none sm:p-6"}
+      className={embedded ? "flex flex-col gap-5 border-0 bg-transparent p-0 shadow-none" : "mb-8 flex flex-col gap-5 p-5 shadow-none sm:p-6"}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="flex items-center gap-2 text-base font-semibold">
-          <SlidersHorizontal className="size-4 text-primary" />
+          <SlidersHorizontal className="size-4 text-accent-ink" />
           {t("filters")}
         </h2>
         <Link
@@ -119,7 +119,7 @@ export function Filters({
             defaultValue={query.q}
             maxLength={100}
             placeholder={t("searchPlaceholder")}
-            className="bg-background pl-9"
+            className="pl-9"
             onChange={() => {
               clearTimeout(timer.current);
               timer.current = setTimeout(search, 300);
@@ -145,22 +145,21 @@ export function Filters({
                   [key]: active ? selected[key].filter((item) => item !== value) : [...selected[key], value],
                 };
                 return (
-                  <Button
+                  <Link
                     key={value}
-                    asChild
-                    variant={active ? "lightprimary" : "ghost"}
-                    className={`${tagClass} ${active ? "border-primary/30" : "border-border text-muted-foreground"}`}
+                    prefetch={false}
+                    href={queryHref(path, next)}
+                    aria-current={active ? "true" : undefined}
+                    className={buttonVariants({
+                      variant: active ? "secondary" : "ghost",
+                      size: "sm",
+                      className: `${tagClass} ${active ? "border-primary/30" : "border-border text-muted-foreground"}`,
+                    })}
+                    onClick={(event) => selectTag(event, next)}
                   >
-                    <Link
-                      prefetch={false}
-                      href={queryHref(path, next)}
-                      aria-current={active ? "true" : undefined}
-                      onClick={(event) => selectTag(event, next)}
-                    >
-                      {active && <Check aria-hidden="true" className="size-3" />}
-                      {labels[value] ?? value}
-                    </Link>
-                  </Button>
+                    {active && <Check aria-hidden="true" className="size-3" />}
+                    {labels[value] ?? value}
+                  </Link>
                 );
               })}
             </div>
@@ -175,21 +174,20 @@ export function Filters({
           {(["name-asc", "name-desc"] as const).map((sort) => {
             const next = { ...selected, sort, page: 1 };
             return (
-              <Button
+              <Link
                 key={sort}
-                asChild
-                variant={selected.sort === sort ? "lightprimary" : "ghost"}
-                className={`${tagClass} ${selected.sort === sort ? "border-primary/30" : "border-border text-muted-foreground"}`}
+                prefetch={false}
+                href={queryHref(path, next)}
+                aria-current={selected.sort === sort ? "true" : undefined}
+                className={buttonVariants({
+                  variant: selected.sort === sort ? "secondary" : "ghost",
+                  size: "sm",
+                  className: `${tagClass} ${selected.sort === sort ? "border-primary/30" : "border-border text-muted-foreground"}`,
+                })}
+                onClick={(event) => selectTag(event, next)}
               >
-                <Link
-                  prefetch={false}
-                  href={queryHref(path, next)}
-                  aria-current={selected.sort === sort ? "true" : undefined}
-                  onClick={(event) => selectTag(event, next)}
-                >
-                  {t(sort === "name-asc" ? "ascending" : "descending")}
-                </Link>
-              </Button>
+                {t(sort === "name-asc" ? "ascending" : "descending")}
+              </Link>
             );
           })}
         </div>

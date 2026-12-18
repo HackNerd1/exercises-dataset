@@ -23,7 +23,7 @@ export function ExerciseMedia({
       type="button"
       aria-label={active ? t("pause") : t("play")}
       aria-pressed={active}
-      className={`relative flex cursor-pointer w-full items-center justify-center overflow-hidden rounded-lg bg-white ${large ? "min-h-80 py-10 sm:min-h-[480px]" : "h-48 py-3"}`}
+      className={`relative z-20 flex cursor-pointer w-full items-center justify-center overflow-hidden rounded-lg bg-surface ${large ? "min-h-80 py-10 sm:min-h-[480px]" : "h-48 py-3"}`}
       onMouseEnter={() => {
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setHovering(true);
       }}

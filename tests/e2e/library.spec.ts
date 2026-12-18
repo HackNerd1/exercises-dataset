@@ -94,14 +94,14 @@ test('theme tokens remain valid and preference survives refresh', async ({page})
   await page.goto('/en/exercises');
   await page.getByRole('combobox',{name:'Appearance'}).click();
   await page.getByRole('option',{name:'Dark',exact:true}).click();
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme','exercises-session');
   const colors = await page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
-    return Object.fromEntries(['--card-foreground','--accent','--accent-foreground','--sidebar-primary','--sidebar-ring'].map(key=>[key,style.getPropertyValue(key).trim()]));
+    return Object.fromEntries(['--background','--foreground','--accent','--accent-soft','--primary'].map(key=>[key,style.getPropertyValue(key).trim()]));
   });
   for (const value of Object.values(colors)) expect(value).not.toBe('');
   await page.reload();
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme','exercises-session');
   await page.screenshot({path:'test-results/library-dark.png',fullPage:true});
 });
 

@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { Button } from "@hacknerd/ui/button";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   const t = useTranslations("UI");
   return (
