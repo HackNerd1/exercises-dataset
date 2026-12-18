@@ -59,7 +59,7 @@ test('search, filtering, pagination, detail and language preserve URL state', as
   await expect(page.locator('html')).toHaveAttribute('lang','zh');
   const translatedCard = page.getByTestId('exercise-card').first();
   const translatedName = (await translatedCard.getByRole('heading').textContent())!;
-  await translatedCard.getByRole('button',{name:translatedName,exact:true}).click({position:{x:4,y:4}});
+  await translatedCard.getByRole('button',{name:translatedName,exact:true}).click();
   await expect(page.getByRole('dialog').locator('ol')).toHaveAttribute('lang','zh');
   await page.getByRole('button',{name:'关闭',exact:true}).click();
   await expect(page).toHaveURL(/\/zh\/exercises\?q=press&equipment=barbell/);
@@ -161,7 +161,7 @@ test('all ten locales open localized instructions in a drawer', async ({page}) =
     const card = page.getByTestId('exercise-card').first();
     const name = (await card.getByRole('heading').textContent())!;
     await expect(card.getByRole('heading')).toHaveAttribute('lang',locale);
-    await card.getByRole('button',{name,exact:true}).click({position:{x:4,y:4}});
+    await card.getByRole('button',{name,exact:true}).click();
     await expect(page.getByRole('dialog').getByRole('heading',{level:1})).toHaveText(name);
     await expect(page.getByRole('dialog').locator('ol')).toHaveAttribute('lang',locale);
     await expect(page).toHaveURL(new RegExp(`/${locale}/exercises$`));
@@ -184,7 +184,7 @@ test('a delayed search response cannot overwrite a newer draft', async ({page}) 
   await expect(page.getByRole('textbox',{name:'Search',exact:true})).toHaveValue('press');
 });
 
-test('media preview and card navigation have separate pointer and keyboard targets', async ({browser}) => {
+test('card hover reveals steps and preview; click opens detail on desktop and navigates on mobile', async ({browser}) => {
   for (const mobile of [false, true]) {
     const context = await browser.newContext({
       viewport: mobile ? {width:360,height:800} : {width:1280,height:900},
@@ -194,26 +194,20 @@ test('media preview and card navigation have separate pointer and keyboard targe
     const listUrl = 'http://127.0.0.1:3000/zh/exercises?equipment=barbell';
     await page.goto(listUrl);
     const card = page.getByTestId('exercise-card').first();
-    const media = card.getByRole('button',{name:/播放|暂停/});
-    const image = card.locator('img');
-    if (mobile) await image.tap(); else await image.click();
-    await expect(image).toHaveAttribute('src', /\.gif$/);
-    await expect(page).toHaveURL(listUrl);
-    await media.click();
-    await expect(image).toHaveAttribute('src', /\.(jpg|jpeg|png)$/);
-    await media.focus();
-    await page.keyboard.press('Enter');
-    await expect(image).toHaveAttribute('src', /\.gif$/);
-    await expect(page).toHaveURL(listUrl);
-    await card.getByRole('heading').scrollIntoViewIfNeeded();
-    const title = await card.getByRole('heading').boundingBox();
-    expect(title).not.toBeNull();
-    await page.mouse.click(title!.x + 8, title!.y + 8);
+    const name = (await card.getByRole('heading').textContent())!;
     if (mobile) {
+      await card.getByRole('link',{name,exact:true}).tap();
       await expect(page).toHaveURL(/\/zh\/exercises\/\d+$/);
       await expect(page.getByRole('heading',{level:1})).toBeVisible();
       await expect(page.getByRole('dialog')).not.toBeVisible();
     } else {
+      const trigger = card.getByRole('button',{name,exact:true});
+      await trigger.hover();
+      const firstImage = card.locator('img').first();
+      await expect(firstImage).toHaveAttribute('src', /\.gif$/);
+      await expect(card.locator('ol')).toBeVisible();
+      await expect(page).toHaveURL(listUrl);
+      await trigger.click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expect(page).toHaveURL(listUrl);
     }

@@ -9,11 +9,10 @@ import { parseQuery, queryHref, serializeQuery, toSearchParams } from "@/lib/exe
 import type { SearchParams } from "@/lib/exercises/types";
 import { pageMetadata } from "@/lib/seo";
 import { Card } from "@hacknerd/ui/card";
-import { Badge } from "@hacknerd/ui/badge";
 import { Button, buttonVariants } from "@hacknerd/ui/button";
-import { ExerciseMedia } from "@/features/exercises/media";
-import { localizeName } from "@/lib/exercises/localize";
-import { DetailDialog } from "@/features/exercises/detail-dialog";
+import { localizeInstructions, localizeName } from "@/lib/exercises/localize";
+import { ExerciseCard } from "@/features/exercises/exercise-card";
+import { ExerciseGrid } from "@/features/exercises/exercise-grid";
 import { ExerciseDetail } from "@/features/exercises/detail";
 import { Filters } from "@/features/exercises/filters";
 
@@ -56,50 +55,27 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
             <span className="text-xs text-muted-foreground">{t("page", { current: query.page, total: pages })}</span>
           </div>
           {items.length ? (
-            <div className="grid grid-cols-1 gap-5 min-[540px]:grid-cols-2 xl:grid-cols-3" data-testid="exercise-grid">
-              {items.map((ex) => {
+            <ExerciseGrid
+              items={items.map((ex) => {
                 const localized = localizeName(ex, locale);
+                const instructions = localizeInstructions(ex, locale);
                 return (
-                  <Card
+                  <ExerciseCard
                     key={ex.id}
-                    data-testid="exercise-card"
-                    className="group relative isolate overflow-hidden p-6"
+                    name={localized.name}
+                    nameLang={localized.locale}
+                    equipment={labels[ex.equipment] ?? ex.equipment}
+                    image={`/${ex.image}`}
+                    gif={`/${ex.gif_url}`}
+                    steps={instructions.steps}
+                    stepsLang={instructions.locale}
+                    href={`${path}/${ex.id}`}
                   >
-                    <Link
-                      href={`${path}/${ex.id}`}
-                      aria-label={localized.name}
-                      className="absolute inset-0 z-10 rounded-xl md:hidden"
-                    />
-                    <DetailDialog name={localized.name}>
-                      <ExerciseDetail exercise={ex} locale={locale} />
-                    </DetailDialog>
-                    <ExerciseMedia image={`/${ex.image}`} gif={`/${ex.gif_url}`} name={localized.name} />
-                    <div className="px-2 pt-4 pb-3">
-                      <div className="mb-2 flex items-center justify-between">
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-accent-ink">
-                          {labels[ex.category] ?? ex.category}
-                        </span>
-                        <span className="font-mono text-[10px] text-muted-foreground">#{ex.id}</span>
-                      </div>
-                      <h3
-                        lang={localized.locale}
-                        className="text-base leading-6 font-semibold capitalize group-hover:text-accent-ink"
-                      >
-                        {localized.name}
-                      </h3>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        <Badge variant="neutral" className="text-[10px]">
-                          {labels[ex.equipment] ?? ex.equipment}
-                        </Badge>
-                        <Badge variant="accent" className="text-[10px]">
-                          {labels[ex.target] ?? ex.target}
-                        </Badge>
-                      </div>
-                    </div>
-                  </Card>
+                    <ExerciseDetail exercise={ex} locale={locale} />
+                  </ExerciseCard>
                 );
               })}
-            </div>
+            />
           ) : (
             <Card className="flex flex-col items-center gap-4 p-6 py-16 text-center">
               <SearchX className="size-10 text-muted-foreground" />
