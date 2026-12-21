@@ -11,6 +11,7 @@ import { buttonVariants } from "@hacknerd/ui/button";
 import { Card } from "@hacknerd/ui/card";
 import { filterKeys, type ExerciseQuery, type Facets } from "@/lib/exercises/types";
 import { parseQuery, queryHref, serializeQuery } from "@/lib/exercises/query";
+import { BodyMap } from "@/features/exercises/body-map";
 
 export function Filters({
   query,
@@ -78,6 +79,18 @@ export function Filters({
     const draft = form.current ? String(new FormData(form.current).get("q") ?? "") : next.q;
     navigate({ ...next, q: draft.trim().slice(0, 100), page: 1 }, "push");
   }
+
+  function toggleCategory(part: string) {
+    const active = selected.category.includes(part);
+    const next = {
+      ...selected,
+      page: 1,
+      category: active ? selected.category.filter((item) => item !== part) : [...selected.category, part],
+    };
+    const draft = form.current ? String(new FormData(form.current).get("q") ?? "") : next.q;
+    navigate({ ...next, q: draft.trim().slice(0, 100) }, "push");
+  }
+
   const activeCount = filterKeys.reduce((count, key) => count + selected[key].length, 0) + (selected.q ? 1 : 0);
   const chipClass = (active: boolean) => cn(
     "h-7 shrink-0 rounded-full border px-3 text-xs font-normal",
@@ -91,11 +104,21 @@ export function Filters({
         hover:bg-raised hover:text-foreground
       `,
   );
-  const groupLabel = `
-    shrink-0 pt-1 font-mono text-[10px] font-medium tracking-[0.16em]
+  const labelTone = `
+    font-mono text-[10px] font-medium tracking-[0.16em]
     text-muted-foreground uppercase
-    sm:w-28
   `;
+  const groupLabel = cn(`
+    shrink-0 pt-1
+    sm:w-28
+  `, labelTone);
+  const chipKeys = filterKeys.filter((key) => key !== "category");
+  const cardioActive = selected.category.includes("cardio");
+  const cardioNext = {
+    ...selected,
+    page: 1,
+    category: cardioActive ? selected.category.filter((item) => item !== "cardio") : [...selected.category, "cardio"],
+  };
 
   return (
     <Card
@@ -143,110 +166,147 @@ export function Filters({
           {t("clear")}
         </Link>
       </div>
-      <form
-        ref={form}
-        action={path}
-        method="get"
-        onSubmit={(event) => {
-          event.preventDefault();
-          search();
-        }}
-      >
-        <label htmlFor="exercise-search" className="sr-only">
-          {t("search")}
-        </label>
-        <div className="relative isolate">
-          <Search className="
-            pointer-events-none absolute top-3 left-3.5 z-10 size-4
-            text-muted-foreground
-          " />
-          <Input
-            id="exercise-search"
-            name="q"
-            defaultValue={query.q}
-            maxLength={100}
-            placeholder={t("searchPlaceholder")}
-            className="h-10 rounded-full bg-background pl-10 text-sm"
-            onChange={() => {
-              clearTimeout(timer.current);
-              timer.current = setTimeout(search, 300);
-            }}
+      <div className="
+        grid gap-4 border-t border-border pt-4
+        md:grid-cols-[280px_minmax(0,1fr)] md:gap-6
+      ">
+        <div className="flex min-w-0 flex-col gap-2">
+          <span className={labelTone}>{t("category")}</span>
+          <BodyMap
+            selected={selected.category}
+            labels={labels}
+            onToggle={toggleCategory}
+            front={t("viewFront")}
+            back={t("viewBack")}
+            title={t("category")}
+            unavailable={t("modelUnavailable")}
           />
-        </div>
-        {filterKeys.flatMap((key) =>
-          selected[key].map((value) => <input key={`${key}-${value}`} type="hidden" name={key} value={value} />),
-        )}
-        <input type="hidden" name="sort" value={selected.sort} />
-        <input type="hidden" name="pageSize" value={selected.pageSize} />
-      </form>
-      <div className="space-y-3 border-t border-border pt-4">
-        {filterKeys.map((key) => (
-          <div key={key} role="group" aria-label={t(key)} className="
-            flex min-w-0 flex-col gap-1.5
-            sm:flex-row sm:gap-4
-          ">
-            <span className={groupLabel}>{t(key)}</span>
-            <div className="
-              flex min-w-0 flex-1 scrollbar-slim gap-1.5 overflow-x-auto pb-1
-              sm:flex-wrap sm:overflow-visible sm:pb-0
+          {facets.category.includes("cardio") ? (
+            <div role="group" aria-label={t("category")} className="
+              flex flex-wrap gap-1.5
             ">
-              {facets[key].map((value) => {
-                const active = selected[key].includes(value);
-                const next = {
-                  ...selected,
-                  page: 1,
-                  [key]: active ? selected[key].filter((item) => item !== value) : [...selected[key], value],
-                };
+              <Link
+                prefetch={false}
+                href={queryHref(path, cardioNext)}
+                aria-current={cardioActive ? "true" : undefined}
+                className={buttonVariants({
+                  variant: "ghost",
+                  size: "sm",
+                  className: chipClass(cardioActive),
+                })}
+                onClick={(event) => selectTag(event, cardioNext)}
+              >
+                {cardioActive && <Check aria-hidden="true" className="size-3" />}
+                {labels.cardio ?? "cardio"}
+              </Link>
+            </div>
+          ) : null}
+        </div>
+        <div className="min-w-0 space-y-3">
+          <form
+            ref={form}
+            action={path}
+            method="get"
+            onSubmit={(event) => {
+              event.preventDefault();
+              search();
+            }}
+          >
+            <label htmlFor="exercise-search" className="sr-only">
+              {t("search")}
+            </label>
+            <div className="relative isolate">
+              <Search className="
+                pointer-events-none absolute top-3 left-3.5 z-10 size-4
+                text-muted-foreground
+              " />
+              <Input
+                id="exercise-search"
+                name="q"
+                defaultValue={query.q}
+                maxLength={100}
+                placeholder={t("searchPlaceholder")}
+                className="h-10 rounded-full bg-background pl-10 text-sm"
+                onChange={() => {
+                  clearTimeout(timer.current);
+                  timer.current = setTimeout(search, 300);
+                }}
+              />
+            </div>
+            {filterKeys.flatMap((key) =>
+              selected[key].map((value) => <input key={`${key}-${value}`} type="hidden" name={key} value={value} />),
+            )}
+            <input type="hidden" name="sort" value={selected.sort} />
+            <input type="hidden" name="pageSize" value={selected.pageSize} />
+          </form>
+          {chipKeys.map((key) => (
+            <div key={key} role="group" aria-label={t(key)} className="
+              flex min-w-0 flex-col gap-1.5
+              sm:flex-row sm:gap-4
+            ">
+              <span className={groupLabel}>{t(key)}</span>
+              <div className="
+                flex min-w-0 flex-1 scrollbar-slim gap-1.5 overflow-x-auto pb-1
+                sm:flex-wrap sm:overflow-visible sm:pb-0
+              ">
+                {facets[key].map((value) => {
+                  const active = selected[key].includes(value);
+                  const next = {
+                    ...selected,
+                    page: 1,
+                    [key]: active ? selected[key].filter((item) => item !== value) : [...selected[key], value],
+                  };
+                  return (
+                    <Link
+                      key={value}
+                      prefetch={false}
+                      href={queryHref(path, next)}
+                      aria-current={active ? "true" : undefined}
+                      className={buttonVariants({
+                        variant: "ghost",
+                        size: "sm",
+                        className: chipClass(active),
+                      })}
+                      onClick={(event) => selectTag(event, next)}
+                    >
+                      {active && <Check aria-hidden="true" className="size-3" />}
+                      {labels[value] ?? value}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <div
+            role="group"
+            aria-label={t("sort")}
+            className="
+              flex min-w-0 flex-col gap-1.5 border-t border-border pt-3
+              sm:flex-row sm:items-center sm:gap-4
+            "
+          >
+            <span className={groupLabel}>{t("sort")}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {(["name-asc", "name-desc"] as const).map((sort) => {
+                const next = { ...selected, sort, page: 1 };
                 return (
                   <Link
-                    key={value}
+                    key={sort}
                     prefetch={false}
                     href={queryHref(path, next)}
-                    aria-current={active ? "true" : undefined}
+                    aria-current={selected.sort === sort ? "true" : undefined}
                     className={buttonVariants({
                       variant: "ghost",
                       size: "sm",
-                      className: chipClass(active),
+                      className: chipClass(selected.sort === sort),
                     })}
                     onClick={(event) => selectTag(event, next)}
                   >
-                    {active && <Check aria-hidden="true" className="size-3" />}
-                    {labels[value] ?? value}
+                    {t(sort === "name-asc" ? "ascending" : "descending")}
                   </Link>
                 );
               })}
             </div>
-          </div>
-        ))}
-        <div
-          role="group"
-          aria-label={t("sort")}
-          className="
-            flex min-w-0 flex-col gap-1.5 border-t border-border pt-3
-            sm:flex-row sm:items-center sm:gap-4
-          "
-        >
-          <span className={groupLabel}>{t("sort")}</span>
-          <div className="flex flex-wrap gap-1.5">
-            {(["name-asc", "name-desc"] as const).map((sort) => {
-              const next = { ...selected, sort, page: 1 };
-              return (
-                <Link
-                  key={sort}
-                  prefetch={false}
-                  href={queryHref(path, next)}
-                  aria-current={selected.sort === sort ? "true" : undefined}
-                  className={buttonVariants({
-                    variant: "ghost",
-                    size: "sm",
-                    className: chipClass(selected.sort === sort),
-                  })}
-                  onClick={(event) => selectTag(event, next)}
-                >
-                  {t(sort === "name-asc" ? "ascending" : "descending")}
-                </Link>
-              );
-            })}
           </div>
         </div>
       </div>

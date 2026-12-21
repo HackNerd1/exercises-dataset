@@ -37,3 +37,17 @@ allow** — cloning this repo is not a license.
 The exercise **data** (names, categories, body parts, equipment, targets,
 muscle groups, and multilingual instructions) is separate from the media and
 is released under the MIT License — see [`LICENSE`](LICENSE).
+
+## 3D anatomy model
+
+The body-part map uses `public/models/anatomy-male.glb`, the male body from
+[open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d), used unmodified
+except for runtime materials and visibility (white clay diagram style, thin
+outlines, translucent skin veil, accent highlight).
+
+> 3D anatomy: BodyParts3D © DBCLS, modified by open-anatomy-3d (CC BY 4.0)
+
+Full credit and licence: [public/models/ATTRIBUTION.md](public/models/ATTRIBUTION.md)
+(Creative Commons Attribution 4.0 International,
+<https://creativecommons.org/licenses/by/4.0/>). The source models are for
+education and visualisation, not diagnosis.

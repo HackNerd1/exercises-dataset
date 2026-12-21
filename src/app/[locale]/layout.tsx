@@ -117,6 +117,12 @@ export default async function LocaleLayout({
             ">
               {t("attribution")}
             </a>
+            <a href="/models/ATTRIBUTION.md" className="
+              underline underline-offset-4 transition-colors
+              hover:text-foreground
+            ">
+              {t("anatomyAttribution")}
+            </a>
           </div>
         </div>
       </footer>

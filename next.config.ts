@@ -13,6 +13,7 @@ const config: NextConfig = {
     const cacheControl = [
       { source: '/images/:path*', value: 'public, max-age=31536000, immutable' },
       { source: '/videos/:path*', value: 'public, max-age=31536000, immutable' },
+      { source: '/models/:path*', value: 'public, max-age=31536000, immutable' },
       { source: '/data/:path*', value: 'public, max-age=86400' },
     ];
     return [
