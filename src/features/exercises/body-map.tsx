@@ -43,6 +43,8 @@ type BodyMapProps = {
   back: string;
   title: string;
   unavailable: string;
+  /** Fill the parent box instead of the compact bordered filter panel. */
+  fill?: boolean;
 };
 
 /**
@@ -52,7 +54,7 @@ type BodyMapProps = {
  * (genital protrusion flattened away) and an opaque head cap; selected or
  * hovered part muscles turn the theme accent.
  */
-export function BodyMap({ selected, labels, onToggle, front, back, title, unavailable }: BodyMapProps) {
+export function BodyMap({ selected, labels, onToggle, front, back, title, unavailable, fill = false }: BodyMapProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -622,10 +624,12 @@ export function BodyMap({ selected, labels, onToggle, front, back, title, unavai
       ref={wrapRef}
       onPointerMove={moveTip}
       onPointerLeave={() => setHovered(null)}
-      className="
-        relative h-[280px] w-full overflow-hidden rounded-control border
-        border-border bg-background
-      "
+      className={cn(
+        "relative w-full overflow-hidden",
+        fill ? "size-full" : `
+          h-[280px] rounded-control border border-border bg-background
+        `,
+      )}
     >
       <div
         ref={hostRef}

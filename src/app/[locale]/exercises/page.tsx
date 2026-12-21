@@ -15,6 +15,7 @@ import { ExerciseCard } from "@/features/exercises/exercise-card";
 import { ExerciseGrid } from "@/features/exercises/exercise-grid";
 import { ExerciseDetail } from "@/features/exercises/detail";
 import { Filters } from "@/features/exercises/filters";
+import { PageShell } from "@/components/layout/page-shell";
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<SearchParams> };
 export async function generateMetadata({ params, searchParams }: Props) {
@@ -42,7 +43,7 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
   const path = `/${locale}/exercises`;
   if (raw.toString() !== serializeQuery(query)) redirect(queryHref(path, query));
   return (
-    <>
+    <PageShell>
       <div className="space-y-5">
         <Filters query={query} facets={facets} labels={labels} destination={path} embedded />
         <section aria-label={t("library")} className="min-w-0 flex-1">
@@ -147,6 +148,6 @@ export default async function ExercisesPage({ params, searchParams }: Props) {
           </nav>
         </section>
       </div>
-    </>
+    </PageShell>
   );
 }

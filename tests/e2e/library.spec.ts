@@ -54,6 +54,15 @@ test('search, filtering, pagination, detail and language preserve URL state', as
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(first).toBeFocused();
+  // Focus scrolled the page down, which auto-hides the floating header; the dialog restores
+  // that focus asynchronously, so let it settle and re-assert the top until the scroll sticks.
+  await expect.poll(async () => {
+    await page.waitForTimeout(120);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(80);
+    return page.evaluate(() => window.scrollY);
+  }).toBe(0);
+  await expect(page.locator('header')).not.toHaveAttribute('data-hidden', '');
   await page.getByRole('combobox',{name:'Language'}).click();
   await page.getByRole('option',{name:'简体中文'}).click();
   await expect(page).toHaveURL(/\/zh\/exercises\?q=press&equipment=barbell$/);
@@ -239,8 +248,11 @@ test('tag links preserve search, accumulate selections, reset pagination and wor
 });
 
 
-test('header shows branding and the library omits the duplicate title', async ({page}) => {
+test('header carries only navigation and preferences; the library omits the duplicate title', async ({page}) => {
   await page.goto('/zh/exercises');
-  await expect(page.locator('header').getByRole('link',{name:'动作库',exact:true})).toBeVisible();
+  const header = page.locator('header');
+  await expect(header.getByRole('link',{name:'首页',exact:true})).toBeVisible();
+  await expect(header.getByRole('link',{name:'动作浏览',exact:true})).toHaveAttribute('aria-current','page');
+  await expect(header).not.toContainText('动作库');
   await expect(page.locator('main').getByRole('heading',{name:'动作浏览',exact:true})).toHaveCount(0);
 });

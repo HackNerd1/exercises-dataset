@@ -4,6 +4,7 @@ import {getExercises} from '@/lib/exercises/repository.server';
 import {localizeName} from '@/lib/exercises/localize';
 import {pageMetadata} from '@/lib/seo';
 import {ExerciseDetail} from '@/features/exercises/detail';
+import {PageShell} from '@/components/layout/page-shell';
 
 type Props = {params: Promise<{locale: string; id: string}>};
 
@@ -23,5 +24,5 @@ export async function generateMetadata({params}: Props) {
 
 export default async function ExercisePage({params}: Props) {
   const {locale, exercise} = await getDetail(params);
-  return <ExerciseDetail exercise={exercise} locale={locale}/>;
+  return <PageShell><ExerciseDetail exercise={exercise} locale={locale}/></PageShell>;
 }
